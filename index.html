@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="_ds/modernist-7f0b2510-ea0a-4f8d-b4b7-96066ee18307/styles.css">
+<style>
+*{box-sizing:border-box}
+:root{--pz-bg:#f3f2f2;--pz-surface:#eae9e9;--pz-field:#f8f4f4;--pz-ink:#201e1d;--pz-ink2:#605d5d;--pz-ink3:#7d7979;--pz-ink4:#9b9797;--pz-rule:rgba(32,30,29,.34);--pz-tint:#ffe0d9;--pz-accent-text:#ae1800;--pz-off:#f8f4f4;--pz-dim-bg:#d7d3d3;--pz-dim-fg:#7d7979}
+[data-th="dark"]{--pz-bg:#201e1d;--pz-surface:#2d2b2b;--pz-field:#2d2b2b;--pz-ink:#f8f4f4;--pz-ink2:#bab6b6;--pz-ink3:#9b9797;--pz-ink4:#7d7979;--pz-rule:rgba(248,244,244,.42);--pz-tint:rgba(236,48,19,.26);--pz-accent-text:#ff9783;--pz-off:#2d2b2b;--pz-dim-bg:#444141;--pz-dim-fg:#9b9797}
+body{margin:0;background:#f3f2f2;color:#201e1d;font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pz-accent-text)}
+a:hover{color:#ec3013}
+input,button,select,textarea{font-family:inherit}
+input::placeholder{color:var(--pz-ink4)}
+input[type=color]{-webkit-appearance:none;appearance:none;border:1.5px solid var(--pz-ink);padding:0;background:none;border-radius:12px;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:none;border-radius:10px}
+button,input,label,span{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+:focus{outline:none}
+:focus-visible{outline:2px solid #ec3013;outline-offset:2px}
+::selection{background:rgba(236,48,19,.3)}
+@keyframes spFade{from{opacity:0}to{opacity:1}}
+@keyframes spRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+
+<div data-th="{{ th }}" style="min-height:100vh;background:var(--pz-bg);color:var(--pz-ink);padding:0 0 64px">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--pz-rule)">
+    <div style="font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase">Sorteio de sabores</div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pz-ink3);font-variant-numeric:tabular-nums">{{ countLabel }}</div>
+      <div style="display:flex;border:1.5px solid var(--pz-ink);border-radius:999px;overflow:hidden">
+        <button onClick="{{ onLight }}" style="padding:8px 15px;border:none;border-right:1.5px solid var(--pz-ink);border-radius:0;cursor:pointer;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:{{ lightBg }};color:{{ lightFg }}">Claro</button>
+        <button onClick="{{ onDark }}" style="padding:8px 15px;border:none;border-radius:0;cursor:pointer;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:{{ darkBg }};color:{{ darkFg }}">Escuro</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:1120px;margin:0 auto;padding:0 24px">
+
+    <div style="padding:44px 0 32px;border-bottom:1px solid var(--pz-rule)">
+      <h1 style="margin:0 0 10px;font-size:clamp(34px,6vw,58px);font-weight:800;line-height:1.02;letter-spacing:-.02em;max-width:20ch">Monte a lista. Gire. Comemore.</h1>
+      <p style="margin:0;max-width:56ch;font-size:15px;line-height:1.55;color:var(--pz-ink2);text-wrap:pretty">Escreva os sabores, escolha a mecânica — roleta, globo de bingo ou queda com obstáculos — e ponha sua logo e a cor de fundo. O sorteio abre em tela cheia e você baixa o vídeo no final.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0;border-bottom:1px solid var(--pz-rule)">
+
+      <div style="padding:28px 28px 32px 0;border-right:1px solid var(--pz-rule)">
+        <h6 style="margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">01 — Sabores</h6>
+
+        <div style="display:flex;gap:0;margin-bottom:8px">
+          <input value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onDraftKey }}" placeholder="Ex: Calabresa" style="flex:1;min-width:0;padding:13px 14px;border:1.5px solid var(--pz-ink);border-right:none;border-radius:16px 0 0 16px;background:var(--pz-field);color:var(--pz-ink);font-size:15px">
+          <button onClick="{{ onAdd }}" style="padding:0 22px;border:1.5px solid #ec3013;border-radius:0 16px 16px 0;background:#ec3013;color:#f8f4f4;font-size:14px;font-weight:800;letter-spacing:.02em;cursor:pointer;white-space:nowrap" style-hover="background:#dd2b0f;border-color:#dd2b0f">Adicionar</button>
+        </div>
+        <p style="margin:0 0 20px;font-size:12px;color:var(--pz-ink3)">Enter para adicionar. Pode colar vários de uma vez, separados por vírgula ou linha.</p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;min-height:42px">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+            <span style="display:inline-flex;align-items:center;gap:9px;padding:8px 8px 8px 15px;border:1px solid var(--pz-rule);border-radius:999px;background:var(--pz-surface);font-size:14px;font-weight:600;line-height:1.1">
+              {{ c.name }}
+              <button onClick="{{ c.onRemove }}" title="Remover" style="width:21px;height:21px;display:grid;place-items:center;border:none;border-radius:999px;background:var(--pz-ink);color:var(--pz-bg);font-size:13px;font-weight:800;line-height:1;cursor:pointer;padding:0" style-hover="background:#ec3013">&times;</button>
+            </span>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px">
+          <button onClick="{{ onSuggest }}" style="padding:10px 16px;border:1.5px solid var(--pz-ink);border-radius:999px;background:transparent;color:var(--pz-ink);font-size:13px;font-weight:600;cursor:pointer" style-hover="background:var(--pz-tint);border-color:#ec3013;color:var(--pz-accent-text)">Sugerir clássicos</button>
+          <button onClick="{{ onClear }}" style="padding:10px 16px;border:1.5px solid var(--pz-ink);border-radius:999px;background:transparent;color:var(--pz-ink);font-size:13px;font-weight:600;cursor:pointer" style-hover="background:var(--pz-tint);border-color:#ec3013;color:var(--pz-accent-text)">Limpar lista</button>
+        </div>
+      </div>
+
+      <div style="padding:28px 0 32px 28px;display:flex;flex-direction:column;gap:26px">
+        <div>
+          <h6 style="margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">02 — Mecânica</h6>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px">
+            <button onClick="{{ onWheel }}" style="padding:15px 16px;border:1.5px solid var(--pz-ink);border-radius:16px;text-align:left;cursor:pointer;font-size:14px;font-weight:800;background:{{ wheelBg }};color:{{ wheelFg }}">
+              Roleta
+              <span style="display:block;font-size:11px;font-weight:400;margin-top:4px;opacity:.72">fatias giram</span>
+            </button>
+            <button onClick="{{ onGlobe }}" style="padding:15px 16px;border:1.5px solid var(--pz-ink);border-radius:16px;text-align:left;cursor:pointer;font-size:14px;font-weight:800;background:{{ globeBg }};color:{{ globeFg }}">
+              Globo de bingo
+              <span style="display:block;font-size:11px;font-weight:400;margin-top:4px;opacity:.72">bolinha sai pelo tubo</span>
+            </button>
+            <button onClick="{{ onPlinko }}" style="padding:15px 16px;border:1.5px solid var(--pz-ink);border-radius:16px;text-align:left;cursor:pointer;font-size:14px;font-weight:800;background:{{ plinkoBg }};color:{{ plinkoFg }}">
+              Queda com obstáculos
+              <span style="display:block;font-size:11px;font-weight:400;margin-top:4px;opacity:.72">a primeira a chegar vence</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h6 style="margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">03 — Marca</h6>
+          <div onDragOver="{{ onDragOver }}" onDrop="{{ onDropLogo }}" style="display:flex;align-items:center;gap:16px;padding:16px;border:1.5px dashed var(--pz-rule);border-radius:20px;background:var(--pz-surface)">
+            <div style="width:88px;height:60px;flex:none;background:var(--pz-field);border:1px solid var(--pz-rule);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:5px;overflow:hidden">
+              <sc-if value="{{ hasLogo }}" hint-placeholder-val="{{ false }}">
+                <img ref="{{ logoRef }}" alt="Logo" style="width:100%;height:100%;object-fit:contain;display:block">
+              </sc-if>
+              <sc-if value="{{ noLogo }}" hint-placeholder-val="{{ true }}">
+                <span style="font-family:ui-monospace,monospace;font-size:9px;line-height:1.3;text-align:center;color:var(--pz-ink4)">SUA<br>LOGO</span>
+              </sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0">
+              <label style="padding:9px 15px;border:1.5px solid var(--pz-ink);border-radius:999px;background:var(--pz-field);font-size:13px;font-weight:600;cursor:pointer" style-hover="background:var(--pz-tint);border-color:#ec3013;color:var(--pz-accent-text)">
+                Escolher imagem
+                <input type="file" accept="image/*" onChange="{{ onPickLogo }}" style="display:none">
+              </label>
+              <span style="font-size:11px;color:var(--pz-ink3)">PNG transparente, ou arraste aqui.</span>
+              <sc-if value="{{ hasLogo }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ onRemoveLogo }}" style="border:none;background:none;padding:0;color:var(--pz-accent-text);font-size:12px;font-weight:600;text-decoration:underline;cursor:pointer">remover logo</button>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h6 style="margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">04 — Tela do sorteio</h6>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pz-ink2)">
+              Título
+              <input value="{{ title }}" onChange="{{ onTitle }}" placeholder="Sorteio da Semana" style="padding:12px 14px;border:1.5px solid var(--pz-ink);border-radius:16px;background:var(--pz-field);color:var(--pz-ink);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none">
+              <span style="font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--pz-ink3)">Esse texto aparece acima do sabor sorteado.</span>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pz-ink2)">
+              Subtítulo
+              <input value="{{ sub }}" onChange="{{ onSub }}" placeholder="Ex: Pizzaria Bella · sexta-feira" style="padding:12px 14px;border:1.5px solid var(--pz-ink);border-radius:16px;background:var(--pz-field);color:var(--pz-ink);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pz-ink2)">
+              Obs.: (restrições)
+              <textarea value="{{ obs }}" onChange="{{ onObs }}" rows="2" placeholder="Ex: válido apenas para pizza grande, um por cliente" style="padding:12px 14px;border:1.5px solid var(--pz-ink);border-radius:16px;background:var(--pz-field);color:var(--pz-ink);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;resize:vertical;line-height:1.45"></textarea>
+              <span style="font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--pz-ink3)">Aparece no rodapé do sorteio com * na frente.</span>
+            </label>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pz-ink2)">Cor de fundo</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <sc-for list="{{ swatches }}" as="s" hint-placeholder-count="5">
+                  <button onClick="{{ s.onPick }}" title="{{ s.value }}" style="width:36px;height:36px;padding:0;border-radius:12px;cursor:pointer;border:{{ s.border }};background:{{ s.value }}"></button>
+                </sc-for>
+                <input type="color" value="{{ bg }}" onChange="{{ onBg }}" style="width:36px;height:36px;cursor:pointer">
+                <span style="font-family:ui-monospace,monospace;font-size:11px;color:var(--pz-ink3);text-transform:uppercase">{{ bg }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button onClick="{{ onOpen }}" style="width:100%;margin-top:26px;padding:28px 32px;border:none;border-radius:22px;box-shadow:0 10px 26px rgba(236,48,19,.2);text-align:left;cursor:pointer;font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:-.01em;background:{{ goBg }};color:{{ goFg }}" style-hover="background:#dd2b0f">
+      {{ goLabel }}
+      <span style="display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:6px;opacity:.8">{{ goHint }}</span>
+    </button>
+  </div>
+</div>
+
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:140;background:rgba(24,22,21,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;animation:spFade .25s ease">
+    <canvas ref="{{ canvasRef }}" width="1080" height="1080" style="width:min(84vmin,720px);max-height:72vh;aspect-ratio:1;display:block;border-radius:28px;box-shadow:0 18px 48px rgba(0,0,0,.45)"></canvas>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;animation:spRise .35s ease .08s both">
+      <button onClick="{{ onAgain }}" style="padding:14px 22px;border-radius:999px;border:1.5px solid #ec3013;background:#ec3013;color:#f8f4f4;font-size:14px;font-weight:800;cursor:pointer" style-hover="background:#dd2b0f;border-color:#dd2b0f">Sortear de novo</button>
+
+      <sc-if value="{{ videoReady }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ onVideo }}" style="padding:14px 22px;border-radius:999px;border:1.5px solid #f8f4f4;background:transparent;color:#f8f4f4;font-size:14px;font-weight:800;cursor:pointer" style-hover="background:#f8f4f4;color:#201e1d">Baixar vídeo</button>
+      </sc-if>
+      <sc-if value="{{ videoPending }}" hint-placeholder-val="{{ false }}">
+        <span style="padding:14px 22px;border-radius:999px;border:1.5px dashed rgba(248,244,244,.35);color:rgba(248,244,244,.6);font-size:14px;font-weight:600">gravando vídeo…</span>
+      </sc-if>
+
+      <button onClick="{{ onImage }}" style="padding:14px 22px;border-radius:999px;border:1.5px solid rgba(248,244,244,.45);background:transparent;color:#f8f4f4;font-size:14px;font-weight:600;cursor:pointer" style-hover="border-color:#f8f4f4;background:rgba(248,244,244,.12)">Baixar imagem</button>
+
+      <sc-if value="{{ canDrop }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ onDropWinner }}" style="padding:14px 22px;border-radius:999px;border:1.5px solid rgba(248,244,244,.45);background:transparent;color:#f8f4f4;font-size:14px;font-weight:600;cursor:pointer" style-hover="border-color:#ec3013;color:#ff9783">{{ dropLabel }}</button>
+      </sc-if>
+
+      <button onClick="{{ onClose }}" style="padding:14px 20px;border:none;border-radius:999px;background:transparent;color:rgba(248,244,244,.6);font-size:14px;font-weight:600;cursor:pointer" style-hover="color:#f8f4f4">Fechar</button>
+    </div>
+  </div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#ec3013&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#ec3013&quot;,&quot;#201e1d&quot;,&quot;#ae1800&quot;,&quot;#4d170e&quot;],&quot;section&quot;:&quot;Estilo&quot;},&quot;spinSeconds&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:5,&quot;min&quot;:2,&quot;max&quot;:10,&quot;step&quot;:0.5,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Animação&quot;},&quot;countdown&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Animação&quot;},&quot;confetti&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:170,&quot;min&quot;:0,&quot;max&quot;:400,&quot;step&quot;:10,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Animação&quot;},&quot;soundEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Animação&quot;}}">
+const CLASSICS = ['Calabresa','Marguerita','Portuguesa','Quatro Queijos','Frango c/ Catupiry','Pepperoni','Napolitana','Toscana'];
+const SW = ['#f3f2f2','#201e1d','#ec3013','#4d170e','#eae9e9'];
+const FONT = '"Archivo", system-ui, sans-serif';
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const L = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+    let fl = null;
+    try { fl = JSON.parse(L('pz.flavors', 'null')); } catch (e) {}
+    this.state = {
+      flavors: (Array.isArray(fl) && fl.length) ? fl : CLASSICS.slice(0, 6),
+      draft: '',
+      logo: L('pz.logo', ''),
+      bg: L('pz.bg', '#f3f2f2'),
+      title: L('pz.title', 'Sorteio da Semana'),
+      sub: L('pz.sub', ''),
+      obs: L('pz.obs', ''),
+      mode: ['globe', 'plinko'].indexOf(L('pz.mode', 'wheel')) >= 0 ? L('pz.mode', 'wheel') : 'wheel',
+      th: L('pz.th', 'light') === 'dark' ? 'dark' : 'light',
+      open: false, videoReady: false, videoPending: false, dropped: false, done: false
+    };
+    this.canvasRef = React.createRef();
+    this.logoRef = React.createRef();
+    this.rot = 0; this.confetti = []; this.balls = []; this.winner = -1;
+    this.phase = 'idle'; this.pStart = 0; this.lastTs = 0; this.tickAt = -1;
+    this.logoImg = null; this.chunks = []; this.vurl = '';
+  }
+
+  componentDidMount() { this.mounted = true; this.loadLogo(this.state.logo); this.paintBody(this.state.th); this.syncLogo(); }
+  componentDidUpdate() { this.syncLogo(); }
+
+  syncLogo() {
+    const el = this.logoRef.current; if (!el) return;
+    if (this.state.logo) { if (el.getAttribute('src') !== this.state.logo) el.src = this.state.logo; }
+    else el.removeAttribute('src');
+  }
+
+  paintBody(th) {
+    try { document.body.style.background = th === 'dark' ? '#201e1d' : '#f3f2f2'; } catch (e) {}
+  }
+  setTheme(th) {
+    this.setState({ th: th }); this.save('pz.th', th); this.paintBody(th);
+  }
+  componentWillUnmount() { this.mounted = false; this.stopLoop(); this.killRec(); }
+
+  save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  loadLogo(src) {
+    if (!src) { this.logoImg = null; return; }
+    const img = new Image();
+    img.onload = () => { this.logoImg = img; };
+    img.src = src;
+  }
+
+  /* ── list ── */
+  addFlavors(text) {
+    const parts = String(text).split(/[,;\n\r]+/).map(s => s.trim()).filter(Boolean);
+    if (!parts.length) { this.setState({ draft: '' }); return; }
+    const next = this.state.flavors.slice();
+    parts.forEach(p => { if (!next.some(x => x.toLowerCase() === p.toLowerCase())) next.push(p.slice(0, 34)); });
+    this.setState({ flavors: next, draft: '' });
+    this.save('pz.flavors', JSON.stringify(next));
+  }
+  setFlavors(next) { this.setState({ flavors: next }); this.save('pz.flavors', JSON.stringify(next)); }
+
+  /* ── color utils ── */
+  hex(c) {
+    let h = String(c || '#000000').trim().replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    const n = parseInt(h, 16) || 0;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  mix(a, b, t) {
+    const x = this.hex(a), y = this.hex(b);
+    return 'rgb(' + Math.round(x[0] + (y[0] - x[0]) * t) + ',' + Math.round(x[1] + (y[1] - x[1]) * t) + ',' + Math.round(x[2] + (y[2] - x[2]) * t) + ')';
+  }
+  lum(c) { const x = this.hex(c); return (x[0] * 0.299 + x[1] * 0.587 + x[2] * 0.114) / 255; }
+  accent() { return this.props.accent || '#ec3013'; }
+  rel(a, b) {
+    const f = c => { const x = this.hex(c).map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); return 0.2126 * x[0] + 0.7152 * x[1] + 0.0722 * x[2]; };
+    const l1 = f(a), l2 = f(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  pop() {
+    const bg = this.state.bg, a = this.accent(), ink = this.ink();
+    if (this.rel(a, bg) >= 3.4) return a;
+    for (let t = 0.2; t <= 1; t += 0.2) {
+      const c = this.mix(a, ink, t);
+      if (this.rel(c, bg) >= 3.4) return c;
+    }
+    return ink;
+  }
+  ink() { return this.lum(this.state.bg) > 0.55 ? '#201e1d' : '#f8f4f4'; }
+  slices() {
+    const a = this.accent(), dark = this.lum(this.state.bg) < 0.5;
+    return [
+      { f: a, t: this.lum(a) > 0.6 ? '#201e1d' : '#f8f4f4' },
+      dark ? { f: '#9b9797', t: '#201e1d' } : { f: '#201e1d', t: '#f8f4f4' },
+      { f: this.mix(a, '#ffffff', 0.62), t: '#201e1d' },
+      { f: '#f8f4f4', t: '#201e1d' }
+    ];
+  }
+  fitFont(ctx, text, maxW, start, min, weight) {
+    let s = start;
+    const set = () => { ctx.font = (weight || 800) + ' ' + s + 'px ' + FONT; };
+    set();
+    while (s > min && ctx.measureText(text).width > maxW) { s -= 2; set(); }
+    return s;
+  }
+
+  /* ── flow ── */
+  openModal = () => {
+    if (this.state.flavors.length < 2) return;
+    this.setState({ open: true }, () => requestAnimationFrame(() => this.reset()));
+  };
+  closeModal = () => {
+    this.stopLoop(); this.killRec();
+    if (this.vurl) { URL.revokeObjectURL(this.vurl); this.vurl = ''; }
+    this.winner = -1;
+    this.setState({ open: false, videoReady: false, videoPending: false, dropped: false, done: false });
+  };
+  dropWinner = () => {
+    if (this.winner < 0) return;
+    const name = this.state.flavors[this.winner];
+    const next = this.state.flavors.filter(f => f !== name);
+    if (next.length) { this.setFlavors(next); this.setState({ dropped: true }); }
+  };
+
+  reset() {
+    const n = this.state.flavors.length;
+    this.winner = Math.floor(Math.random() * n);
+    this.confetti = []; this.tickAt = -1; this.rot = Math.random() * Math.PI * 2;
+    if (this.vurl) { URL.revokeObjectURL(this.vurl); this.vurl = ''; }
+    if (this.state.mode === 'globe') this.initBalls();
+    else if (this.state.mode === 'plinko') { this.initPlinko(); this.winner = -1; }
+    this.phase = this.props.countdown === false ? 'run' : 'count';
+    this.pStart = performance.now();
+    if (this.phase === 'run' && this.state.mode === 'wheel') this.aim();
+    this.setState({ videoReady: false, videoPending: true, dropped: false, done: false });
+    this.startRec();
+    this.startLoop();
+  }
+
+  aim() {
+    const n = this.state.flavors.length, slice = (Math.PI * 2) / n;
+    const want = -Math.PI / 2 - (this.winner * slice + slice / 2);
+    let delta = want - (this.rot % (Math.PI * 2));
+    while (delta < 0) delta += Math.PI * 2;
+    this.rotFrom = this.rot;
+    this.rotTo = this.rot + delta + (4 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+  }
+
+  initBalls() {
+    const pal = this.slices();
+    this.balls = this.state.flavors.map((f, i) => {
+      const p = pal[i % pal.length];
+      return { i: i, x: 0, y: 0, vx: 0, vy: 0, r: 40, f: p.f, t: p.t };
+    });
+    this.ballsReady = false; this.gg = null; this.exitFrom = null;
+    this.exitT = 0; this.crank = 0; this.rattleAt = 0; this.thunked = false;
+  }
+
+  geom(top) {
+    const avail = 1006 - top - 24;
+    const R = Math.max(138, Math.min(226, (avail - 276) / 2));
+    const trayR = Math.min(92, R * 0.44);
+    const g = { R: R, cy: top + 24 + R, trayR: trayR, chute: R + 48, trayDy: R + 48 + 40 + trayR };
+    this.gg = g;
+    if (!this.ballsReady) this.placeBalls(g);
+    return g;
+  }
+
+  placeBalls(g) {
+    const n = Math.max(1, this.balls.length);
+    const r = Math.max(19, Math.min(54, (g.R * 0.86) / Math.sqrt(n)));
+    this.balls.forEach(b => {
+      const a = Math.random() * Math.PI * 2, d = Math.random() * (g.R - r - 14);
+      b.r = r; b.x = Math.cos(a) * d; b.y = Math.sin(a) * d;
+      b.vx = (Math.random() - 0.5) * 700; b.vy = (Math.random() - 0.5) * 700;
+    });
+    this.baseR = r;
+    this.ballsReady = true;
+  }
+
+  startLoop() { if (!this.raf) { this.lastTs = performance.now(); this.raf = requestAnimationFrame(this.tick); } }
+  stopLoop() { if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; } }
+  tick = (ts) => {
+    this.raf = 0;
+    if (!this.mounted || !this.state.open) return;
+    const c = this.canvasRef.current;
+    if (c) {
+      const dt = Math.min(0.05, (ts - this.lastTs) / 1000); this.lastTs = ts;
+      this.step(ts, dt); this.paint(c.getContext('2d'), ts);
+    }
+    this.raf = requestAnimationFrame(this.tick);
+  };
+
+  runMs() { return Math.max(1500, (Number(this.props.spinSeconds) || 5) * 1000); }
+
+  step(ts, dt) {
+    const e = ts - this.pStart;
+    if (this.phase === 'count') {
+      if (e >= 1900) { this.phase = 'run'; this.pStart = ts; if (this.state.mode === 'wheel') this.aim(); }
+      return;
+    }
+    if (this.phase === 'run') {
+      const raw = e / this.runMs(), p = Math.min(1, raw);
+      let done = p >= 1;
+      if (this.state.mode === 'wheel') {
+        this.rot = this.rotFrom + (this.rotTo - this.rotFrom) * (1 - Math.pow(1 - p, 4.2));
+        this.clack(p);
+      } else if (this.state.mode === 'globe') {
+        this.tumble(dt, p);
+      } else {
+        done = this.fall(dt, raw);
+      }
+      this.prog = p;
+      if (done) { this.phase = 'result'; this.pStart = ts; this.spawn(); this.fanfare(); this.armStop(); this.setState({ done: true }); }
+      return;
+    }
+    if (this.phase === 'result') {
+      const alive = e < 5200;
+      for (const c of this.confetti) {
+        c.vy += 760 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.va * dt;
+        if (c.y > 1140) { if (alive) { c.y = -40; c.x = Math.random() * 1080; c.vy = 120 + Math.random() * 260; } }
+      }
+    }
+  }
+
+  tumble(dt, p) {
+    const g = this.gg; if (!g) return;
+    const STIR = 0.66;
+    const stirring = p < STIR;
+    const k = stirring ? (1 - Math.pow(p / STIR, 2.6)) : 0;
+    this.crank += dt * (1.6 + 7 * (stirring ? 0.35 + k : 0.12));
+
+    for (const b of this.balls) {
+      if (!stirring && b.i === this.winner) continue;
+      const spin = stirring ? 1 : 0.12;
+      b.vy += 1500 * dt;
+      b.vx += (-b.y * 5.2 + (Math.random() - 0.5) * 4200) * dt * (0.25 + k) * spin;
+      b.vy += (b.x * 5.2 - Math.random() * 3600) * dt * (0.25 + k) * spin;
+      b.vx *= 1 - 0.55 * dt; b.vy *= 1 - 0.55 * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      const d = Math.hypot(b.x, b.y) || 1, max = g.R - b.r - 9;
+      if (d > max) {
+        const nx = b.x / d, ny = b.y / d, dot = b.vx * nx + b.vy * ny;
+        b.x = nx * max; b.y = ny * max;
+        b.vx = (b.vx - 2 * dot * nx) * 0.66; b.vy = (b.vy - 2 * dot * ny) * 0.66;
+        if (stirring && Math.abs(dot) > 320) this.rattle();
+      }
+    }
+    for (let i = 0; i < this.balls.length; i++) {
+      for (let j = i + 1; j < this.balls.length; j++) {
+        const a = this.balls[i], b = this.balls[j];
+        if (!stirring && (a.i === this.winner || b.i === this.winner)) continue;
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), min = a.r + b.r;
+        if (d > 0 && d < min) {
+          const nx = dx / d, ny = dy / d, push = (min - d) / 2;
+          a.x -= nx * push; a.y -= ny * push; b.x += nx * push; b.y += ny * push;
+          const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          if (vn < 0) { a.vx += nx * vn * 0.85; a.vy += ny * vn * 0.85; b.vx -= nx * vn * 0.85; b.vy -= ny * vn * 0.85; }
+        }
+      }
+    }
+
+    if (stirring) { this.exitT = 0; return; }
+    const w = this.balls[this.winner];
+    if (!w) return;
+    if (!this.exitFrom) {
+      this.exitFrom = { x: w.x, y: w.y, r: w.r };
+      this.baseR = w.r;
+      this.beep(300, 0.16, 'sawtooth', 0.05);
+    }
+    const t = Math.min(1, (p - STIR) / (1 - STIR));
+    this.exitT = t;
+    const gate = { x: 0, y: g.R - this.baseR - 4 };
+    const tray = { x: 0, y: g.trayDy };
+    if (t < 0.46) {
+      const u = 1 - Math.pow(1 - t / 0.46, 2.4);
+      w.x = this.exitFrom.x + (gate.x - this.exitFrom.x) * u;
+      w.y = this.exitFrom.y + (gate.y - this.exitFrom.y) * u;
+      w.r = this.baseR;
+    } else {
+      const u = Math.min(1, (t - 0.46) / 0.54);
+      const drop = u * u * (3 - 2 * u);
+      w.x = 0;
+      w.y = gate.y + (tray.y - gate.y) * drop;
+      w.r = this.baseR + (g.trayR - this.baseR) * drop;
+      if (!this.thunked && u > 0.94) { this.thunked = true; this.beep(180, 0.2, 'triangle', 0.07); }
+    }
+    w.vx = 0; w.vy = 0;
+  }
+
+  rattle() {
+    const now = performance.now();
+    if (now - this.rattleAt < 55) return;
+    this.rattleAt = now;
+    this.beep(420 + Math.random() * 520, 0.028, 'square', 0.022);
+  }
+
+  spawn() {
+    const n = Math.max(0, Number(this.props.confetti) === 0 ? 0 : (Number(this.props.confetti) || 170));
+    const a = this.pop();
+    const cols = [a, '#201e1d', '#f8f4f4', this.mix(a, '#ffffff', 0.5), this.mix(a, '#000000', 0.4)];
+    this.confetti = [];
+    for (let i = 0; i < n; i++) {
+      this.confetti.push({
+        x: Math.random() * 1080, y: -Math.random() * 1500 - 20,
+        vx: (Math.random() - 0.5) * 220, vy: 120 + Math.random() * 320,
+        w: 8 + Math.random() * 16, h: 5 + Math.random() * 11,
+        a: Math.random() * 6.28, va: (Math.random() - 0.5) * 8,
+        c: cols[Math.floor(Math.random() * cols.length)]
+      });
+    }
+  }
+
+  /* ── sound ── */
+  ac() {
+    if (this.props.soundEnabled === false) return null;
+    try {
+      if (!this._ac) this._ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (this._ac.state === 'suspended') this._ac.resume();
+      return this._ac;
+    } catch (e) { return null; }
+  }
+  beep(freq, dur, type, vol) {
+    const ac = this.ac(); if (!ac) return;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || 'square'; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol || 0.05, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
+  }
+  clack(p) {
+    const n = this.state.flavors.length, slice = (Math.PI * 2) / n;
+    const i = Math.floor((this.rot + Math.PI / 2) / slice);
+    if (this.tickAt !== i) {
+      if (this.tickAt !== -1 && p < 0.995) this.beep(720 + (i % 3) * 70, 0.03, 'square', 0.03);
+      this.tickAt = i;
+    }
+  }
+  fanfare() { [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => this.beep(f, 0.42, 'triangle', 0.06), k * 135)); }
+
+  /* ── recording ── */
+  startRec() {
+    this.killRec();
+    const c = this.canvasRef.current;
+    if (!c || !c.captureStream || typeof MediaRecorder === 'undefined') { this.setState({ videoPending: false }); return; }
+    let mime = '';
+    ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].some(m => {
+      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) { mime = m; return true; }
+      return false;
+    });
+    try {
+      this.chunks = [];
+      this.rec = new MediaRecorder(c.captureStream(60), mime ? { mimeType: mime, videoBitsPerSecond: 8000000 } : undefined);
+      this.rec.ondataavailable = ev => { if (ev.data && ev.data.size) this.chunks.push(ev.data); };
+      this.rec.onstop = () => {
+        if (!this.chunks.length) { if (this.mounted) this.setState({ videoPending: false }); return; }
+        this.vurl = URL.createObjectURL(new Blob(this.chunks, { type: 'video/webm' }));
+        if (this.mounted) this.setState({ videoReady: true, videoPending: false });
+      };
+      this.rec.start(250);
+    } catch (e) { this.setState({ videoPending: false }); }
+  }
+  armStop() {
+    clearTimeout(this._st);
+    this._st = setTimeout(() => { try { if (this.rec && this.rec.state === 'recording') this.rec.stop(); } catch (e) {} }, 4300);
+  }
+  killRec() {
+    clearTimeout(this._st);
+    try { if (this.rec && this.rec.state === 'recording') this.rec.stop(); } catch (e) {}
+    this.rec = null;
+  }
+  grab(url, name) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+  slug() {
+    const w = this.winner >= 0 ? this.state.flavors[this.winner] : 'sorteio';
+    return ('sorteio-' + w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 56);
+  }
+
+  /* ── paint ── */
+  paint(ctx, ts) {
+    const S = 1080, st = this.state, e = ts - this.pStart;
+    ctx.save();
+    ctx.fillStyle = st.bg; ctx.fillRect(0, 0, S, S);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+
+    if (this.phase === 'result') this.result(ctx, S, e);
+    else {
+      const top = this.header(ctx, S, st.bg, this.ink());
+      if (st.mode === 'wheel') this.wheel(ctx, S, top);
+      else if (st.mode === 'globe') this.globe(ctx, S, top);
+      else this.plinko(ctx, S, top);
+      if (this.phase === 'count') this.count(ctx, S, e);
+      this.footer(ctx, S, this.ink());
+    }
+    if (this.phase === 'result') this.drawConfetti(ctx);
+    ctx.restore();
+  }
+
+  header(ctx, S, bg, ink) {
+    let y = 74;
+    if (this.logoImg && this.logoImg.naturalWidth) {
+      const r = Math.min(560 / this.logoImg.naturalWidth, 130 / this.logoImg.naturalHeight);
+      const w = this.logoImg.naturalWidth * r, h = this.logoImg.naturalHeight * r;
+      ctx.drawImage(this.logoImg, (S - w) / 2, y, w, h);
+      y += h + 26;
+    }
+    const t = (this.state.title || '').trim();
+    if (t) {
+      const s = this.fitFont(ctx, t.toUpperCase(), 880, 42, 20, 800);
+      try { ctx.letterSpacing = '3px'; } catch (err) {}
+      ctx.font = '800 ' + s + 'px ' + FONT;
+      ctx.fillStyle = ink;
+      ctx.fillText(t.toUpperCase(), S / 2, y);
+      try { ctx.letterSpacing = '0px'; } catch (err) {}
+      y += s + 14;
+    }
+    const sb = (this.state.sub || '').trim();
+    if (sb) {
+      const ss = this.fitFont(ctx, sb, 860, 26, 16, 400);
+      ctx.font = '400 ' + ss + 'px ' + FONT;
+      ctx.fillStyle = this.mix(bg, ink, 0.66);
+      ctx.fillText(sb, S / 2, y);
+      y += ss + 12;
+    }
+    y += 8;
+    ctx.fillStyle = this.mix(bg, ink, 0.4);
+    this.roundRect(ctx, 90, y, S - 180, 2, 1); ctx.fill();
+    return y + 2;
+  }
+
+  footer(ctx, S, ink) {
+    const bg = this.state.bg, obs = (this.state.obs || '').trim();
+    ctx.fillStyle = this.mix(bg, ink, 0.4);
+    this.roundRect(ctx, 90, S - 74, S - 180, 2, 1); ctx.fill();
+    ctx.font = obs ? '400 19px ' + FONT : '600 20px ' + FONT;
+    ctx.fillStyle = this.mix(bg, ink, obs ? 0.56 : 0.62);
+    try { ctx.letterSpacing = obs ? '0px' : '4px'; } catch (e) {}
+    let line = obs ? '* ' + obs : this.state.flavors.length + ' SABORES NA DISPUTA';
+    let fs = obs ? 19 : 20;
+    while (fs > 13 && ctx.measureText(line).width > S - 200) { fs -= 1; ctx.font = (obs ? '400 ' : '600 ') + fs + 'px ' + FONT; }
+    ctx.fillText(line, S / 2, S - 56);
+    try { ctx.letterSpacing = '0px'; } catch (e) {}
+  }
+
+  center(top) { const cy = top + (1080 - 74 - top) / 2; return { cy: Math.max(560, Math.min(700, cy)), R: 300 }; }
+
+  wheel(ctx, S, top) {
+    const st = this.state, n = st.flavors.length || 1, slice = (Math.PI * 2) / n;
+    const g = this.center(top), pal = this.slices(), K = this.ink();
+    ctx.save(); ctx.translate(S / 2, g.cy);
+    ctx.save(); ctx.rotate(this.rot);
+    for (let i = 0; i < n; i++) {
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, g.R, i * slice, (i + 1) * slice); ctx.closePath();
+      ctx.fillStyle = pal[i % pal.length].f; ctx.fill();
+      ctx.strokeStyle = this.mix(this.state.bg, K, 0.55); ctx.lineWidth = 2; ctx.stroke();
+    }
+    for (let i = 0; i < n; i++) {
+      ctx.save(); ctx.rotate(i * slice + slice / 2);
+      const room = Math.max(16, Math.min(40, slice * g.R * 0.5));
+      let s = room, label = st.flavors[i];
+      ctx.font = '800 ' + s + 'px ' + FONT;
+      while (s > 13 && ctx.measureText(label).width > g.R - 96) { s -= 1; ctx.font = '800 ' + s + 'px ' + FONT; }
+      while (ctx.measureText(label).width > g.R - 96 && label.length > 5) { label = label.slice(0, -2); ctx.font = '800 ' + s + 'px ' + FONT; }
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = pal[i % pal.length].t;
+      ctx.fillText(label === st.flavors[i] ? label : label + '…', g.R - 30, 0);
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(0, 0, g.R, 0, Math.PI * 2);
+    ctx.strokeStyle = K; ctx.lineWidth = 6; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2);
+    ctx.fillStyle = K; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2);
+    ctx.fillStyle = this.pop(); ctx.fill();
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.moveTo(S / 2, g.cy - g.R + 46);
+    ctx.lineTo(S / 2 - 30, g.cy - g.R - 26);
+    ctx.lineTo(S / 2 + 30, g.cy - g.R - 26);
+    ctx.closePath();
+    ctx.fillStyle = this.pop(); ctx.fill();
+    ctx.strokeStyle = K; ctx.lineWidth = 4; ctx.stroke();
+  }
+
+  initPlinko() {
+    const pal = this.slices(), runMs = this.runMs();
+    this.course = this.buildCourse();
+    this.pspeed = 5 / Math.max(2, Number(this.props.spinSeconds) || 5);
+    const n = Math.max(1, this.state.flavors.length);
+    const r = Math.max(19, Math.min(34, 212 / Math.max(6, n)));
+    this.balls = this.state.flavors.map((f, i) => {
+      const p = pal[i % pal.length];
+      return {
+        i: i, r: r, x: 210 + Math.random() * 660, y: 186 + Math.random() * 46,
+        vx: (Math.random() - 0.5) * 170, vy: 60, f: p.f, t: p.t,
+        landed: false, order: -1, tx: 0, ty: 0, still: 0, noProg: 0, grav: 1, rush: false, maxY: 0,
+        delay: i * (runMs * 0.045) + Math.random() * 90
+      };
+    });
+    this.landedCount = 0; this.allAt = 0; this.ctime = 0; this.leadId = -1;
+    this.cam = { y: 330, z: 1.3 };
+    return this.course;
+  }
+
+  buildCourse() {
+    const W = 1080, left = 66, right = W - 66, H = 3560, finishY = H - 180;
+    const segs = [], pegs = [], spinners = [], plats = [];
+    const wall = (x1, y1, x2, y2, t) => segs.push({ x1: x1, y1: y1, x2: x2, y2: y2, t: t || 10 });
+    wall(left, 110, left, finishY, 12);
+    wall(right, 110, right, finishY, 12);
+    const funnel = (y, gap, drop) => {
+      wall(left, y, W / 2 - gap / 2, y + drop, 13);
+      wall(right, y, W / 2 + gap / 2, y + drop, 13);
+      wall(W / 2 - gap / 2, y + drop, W / 2 - gap / 2, y + drop + 96, 13);
+      wall(W / 2 + gap / 2, y + drop, W / 2 + gap / 2, y + drop + 96, 13);
+    };
+    const rows = (y0, rowsN, gapY) => {
+      const span = right - left - 130, step = span / 6;
+      for (let r = 0; r < rowsN; r++) {
+        const odd = r % 2, count = odd ? 6 : 7;
+        for (let i = 0; i < count; i++) {
+          pegs.push({ x: left + 65 + step * i + (odd ? step / 2 : 0), y: y0 + r * gapY, r: 15 });
+        }
+      }
+    };
+    const spin = (x, y, len, w, sp, ph) => spinners.push({ x: x, y: y, len: len, w: w, sp: sp, ph: ph });
+    const plat = (y, x0, x1, len, sp, ph) => plats.push({ y: y, x0: x0, x1: x1, len: len, w: 18, sp: sp, ph: ph });
+
+    funnel(400, 168, 156);
+    rows(760, 3, 124);
+    spin(300, 1160, 128, 17, 3.1, 0);
+    spin(540, 1160, 128, 17, -3.6, 0.8);
+    spin(780, 1160, 128, 17, 3.4, 1.6);
+    plat(1330, 150, 560, 200, 1.15, 0);
+    plat(1470, 520, 930, 200, -1.35, 0.9);
+    funnel(1620, 150, 150);
+    rows(1960, 2, 124);
+    spin(240, 2280, 118, 16, -3.8, 0.3);
+    spin(430, 2280, 118, 16, 3.2, 1.1);
+    spin(650, 2280, 118, 16, -3.4, 1.9);
+    spin(840, 2280, 118, 16, 3.9, 2.6);
+    plat(2450, 170, 600, 180, 1.5, 0.4);
+    plat(2600, 480, 910, 180, -1.2, 1.7);
+    rows(2760, 2, 122);
+    spin(360, 3060, 140, 18, 2.6, 0.2);
+    spin(720, 3060, 140, 18, -2.9, 1.4);
+    plat(3200, 260, 820, 220, 1.05, 0.6);
+    return { W: W, H: H, left: left, right: right, finishY: finishY, segs: segs, pegs: pegs, spinners: spinners, plats: plats };
+  }
+
+  hitSeg(b, s) {
+    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L2 = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((b.x - s.x1) * dx + (b.y - s.y1) * dy) / L2));
+    const px = s.x1 + dx * t, py = s.y1 + dy * t;
+    let nx = b.x - px, ny = b.y - py;
+    const d = Math.hypot(nx, ny), min = b.r + s.t / 2;
+    if (d >= min) return false;
+    if (d < 0.01) { nx = 0; ny = -1; } else { nx /= d; ny /= d; }
+    b.x = px + nx * min; b.y = py + ny * min;
+    const vn = b.vx * nx + b.vy * ny;
+    if (vn < 0) { b.vx -= 1.45 * vn * nx; b.vy -= 1.45 * vn * ny; }
+    b.vx *= 0.96; b.vy *= 0.9;
+    return true;
+  }
+
+  platSeg(p) {
+    const t = this.ctime || 0, k = 0.5 + 0.5 * Math.sin(t * p.sp + p.ph);
+    const cx = p.x0 + (p.x1 - p.x0) * k;
+    const vx = (p.x1 - p.x0) * 0.5 * Math.cos(t * p.sp + p.ph) * p.sp;
+    return { x1: cx - p.len / 2, y1: p.y, x2: cx + p.len / 2, y2: p.y, t: p.w, vx: vx };
+  }
+
+  spinnerSeg(sp) {
+    const a = sp.ph + (this.ctime || 0) * sp.sp;
+    const hx = Math.cos(a) * sp.len / 2, hy = Math.sin(a) * sp.len / 2;
+    return { x1: sp.x - hx, y1: sp.y - hy, x2: sp.x + hx, y2: sp.y + hy, t: sp.w, a: a };
+  }
+
+  landBall(b) {
+    const c = this.course, n = Math.max(1, this.balls.length);
+    const step = Math.min(2 * b.r + 18, (c.right - c.left - 60) / n);
+    b.landed = true; b.order = this.landedCount++;
+    b.tx = 540 - ((n - 1) * step) / 2 + b.order * step;
+    b.ty = c.finishY - b.r - 10;
+    b.vx = 0; b.vy = 0;
+    if (b.order === 0) this.winner = b.i;
+    this.beep(150 + Math.random() * 50, 0.14, 'triangle', 0.055);
+  }
+
+  fall(dt, raw) {
+    const c = this.course; if (!c) return false;
+    const g = 1900 * (this.pspeed || 1), ms = raw * this.runMs();
+    this.ctime = (this.ctime || 0) + dt;
+    for (const b of this.balls) {
+      if (b.landed) {
+        const k = Math.min(1, dt * 9);
+        b.x += (b.tx - b.x) * k; b.y += (b.ty - b.y) * k;
+        continue;
+      }
+      if (ms < b.delay) continue;
+      b.vy += g * (b.rush ? 3.4 : (b.grav || 1)) * dt;
+      b.vx *= 1 - 0.34 * dt;
+      const v = Math.hypot(b.vx, b.vy);
+      if (v > 1700) { b.vx *= 1700 / v; b.vy *= 1700 / v; }
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (!b.rush) {
+      for (const p of c.pegs) {
+        const dx = b.x - p.x, dy = b.y - p.y, d = Math.hypot(dx, dy), min = b.r + p.r;
+        if (d < min && d > 0.01) {
+          const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny;
+          b.x = p.x + nx * min; b.y = p.y + ny * min;
+          if (vn < 0) { b.vx -= 1.5 * vn * nx; b.vy -= 1.5 * vn * ny; }
+          b.vx += (Math.random() - 0.5) * 240; b.vy *= 0.84;
+          if (Math.abs(b.vy) < 70) {
+            const side = (b.x - p.x) || (Math.random() - 0.5);
+            b.vx += (side > 0 ? 1 : -1) * (250 + Math.random() * 190);
+          }
+          this.rattle();
+        }
+      }
+      for (const s of c.segs) if (this.hitSeg(b, s)) this.rattle();
+      for (const p of c.plats) {
+        const s = this.platSeg(p);
+        if (this.hitSeg(b, s)) { b.vx += s.vx * 0.55; this.rattle(); }
+      }
+      for (const sp of c.spinners) {
+        if (this.hitSeg(b, this.spinnerSeg(sp))) {
+          const rx = b.x - sp.x, ry = b.y - sp.y;
+          b.vx += -sp.sp * ry * 2.4; b.vy += sp.sp * rx * 2.4;
+          b.vy -= 320 + Math.random() * 340;
+          this.beep(240 + Math.random() * 120, 0.07, 'sawtooth', 0.035);
+        }
+      }
+      }
+      if (b.x < c.left + b.r) { b.x = c.left + b.r; b.vx = Math.abs(b.vx) * 0.6; }
+      if (b.x > c.right - b.r) { b.x = c.right - b.r; b.vx = -Math.abs(b.vx) * 0.6; }
+      if (b.y < 90) { b.y = 90; b.vy = Math.abs(b.vy) * 0.4; }
+      if (Math.hypot(b.vx, b.vy) < 48) {
+        b.still = (b.still || 0) + dt;
+        if (b.still > 0.32) {
+          b.vx += (Math.random() < 0.5 ? -1 : 1) * (260 + Math.random() * 180);
+          b.vy += 220; b.still = 0;
+        }
+      } else b.still = 0;
+      if (b.y > (b.maxY || 0) + 3) { b.maxY = b.y; b.noProg = 0; b.grav = 1; }
+      else {
+        b.noProg = (b.noProg || 0) + dt;
+        if (b.noProg > 0.85) {
+          b.vy = Math.max(b.vy, 280);
+          b.vx += (Math.random() < 0.5 ? -1 : 1) * (260 + Math.random() * 200);
+          b.grav = Math.min(4, (b.grav || 1) + 0.5);
+          b.noProg = 0;
+        }
+      }
+      if (b.y >= c.finishY - b.r) { b.y = c.finishY - b.r; this.landBall(b); }
+    }
+    const live = this.balls.filter(x => !x.landed && ms >= x.delay);
+    let ty = c.finishY - 130, tz = 1.1;
+    if (this.landedCount >= 1) {
+      const w = this.balls.filter(x => x.i === this.winner)[0];
+      ty = (w ? w.y : c.finishY) - 60; tz = 1.2; this.leadId = this.winner;
+    } else if (live.length) {
+      let lead = live[0];
+      for (const x of live) if (x.y > lead.y) lead = x;
+      this.leadId = lead.i; ty = lead.y + 40; tz = 1.5;
+    } else { this.leadId = -1; }
+    this.cam.y += (ty - this.cam.y) * Math.min(1, dt * 3.2);
+    this.cam.z += (tz - this.cam.z) * Math.min(1, dt * 2.2);
+    for (let i = 0; i < this.balls.length; i++) {
+      for (let j = i + 1; j < this.balls.length; j++) {
+        const a = this.balls[i], c = this.balls[j];
+        if (a.landed || c.landed) continue;
+        const dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy), min = a.r + c.r;
+        if (d > 0.01 && d < min) {
+          const nx = dx / d, ny = dy / d, push = (min - d) / 2;
+          a.x -= nx * push; a.y -= ny * push; c.x += nx * push; c.y += ny * push;
+          const vn = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
+          if (vn < 0) { a.vx += nx * vn * 0.7; a.vy += ny * vn * 0.7; c.vx -= nx * vn * 0.7; c.vy -= ny * vn * 0.7; }
+        }
+      }
+    }
+    if (raw > 2.6) for (const x of this.balls) if (!x.landed) x.rush = true;
+    if (raw > 3.6 && this.landedCount === 0) {
+      let lead = this.balls[0];
+      for (const x of this.balls) if (x.y > lead.y) lead = x;
+      this.landBall(lead);
+    }
+    if (this.landedCount >= 1) {
+      if (!this.allAt) this.allAt = performance.now();
+      return performance.now() - this.allAt > 1100;
+    }
+    return false;
+  }
+
+  roundRect(ctx, x, y, w, h, r) {
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  plinko(ctx, S, top) {
+    if (!this.course) this.initPlinko();
+    const c = this.course, K = this.ink(), bg = this.state.bg, a = this.pop();
+    const vTop = top + 16, vBot = 1006, vH = vBot - vTop, z = (this.cam && this.cam.z) || 1.3;
+    const camY = (this.cam && this.cam.y) || 330;
+    const settled = this.landedCount >= 1;
+
+    ctx.save();
+    this.roundRect(ctx, 44, vTop, S - 88, vH, 28);
+    ctx.fillStyle = this.mix(bg, K, 0.05); ctx.fill();
+    ctx.save();
+    this.roundRect(ctx, 44, vTop, S - 88, vH, 28); ctx.clip();
+    ctx.translate(S / 2, vTop + vH / 2);
+    ctx.scale(z, z);
+    ctx.translate(-S / 2, -camY);
+
+    ctx.lineCap = 'round';
+    for (const s of c.segs) {
+      ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2);
+      ctx.strokeStyle = this.mix(bg, K, 0.42); ctx.lineWidth = s.t; ctx.stroke();
+    }
+    for (const p of c.pegs) {
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = this.mix(bg, K, 0.58); ctx.fill();
+    }
+    for (const p of c.plats) {
+      const s = this.platSeg(p);
+      ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2);
+      ctx.strokeStyle = this.mix(bg, K, 0.78); ctx.lineWidth = p.w; ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(p.x0 - 8, p.y); ctx.lineTo(p.x1 + 8, p.y);
+      ctx.strokeStyle = this.mix(bg, K, 0.14); ctx.lineWidth = 3; ctx.stroke();
+    }
+    for (const sp of c.spinners) {
+      const s = this.spinnerSeg(sp);
+      ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2);
+      ctx.strokeStyle = a; ctx.lineWidth = sp.w; ctx.stroke();
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.w * 0.42, 0, Math.PI * 2);
+      ctx.fillStyle = this.mix(bg, K, 0.75); ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.setLineDash([18, 14]);
+    ctx.moveTo(c.left, c.finishY); ctx.lineTo(c.right, c.finishY);
+    ctx.strokeStyle = this.mix(bg, K, 0.5); ctx.lineWidth = 5; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = '800 26px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    try { ctx.letterSpacing = '6px'; } catch (e) {}
+    ctx.fillStyle = this.mix(bg, K, 0.46);
+    ctx.fillText(settled ? 'A PRIMEIRA VENCE' : 'CHEGADA', S / 2, c.finishY + 26);
+    try { ctx.letterSpacing = '0px'; } catch (e) {}
+
+    for (const b of this.balls) {
+      if (settled && b.i === this.winner) continue;
+      ctx.save();
+      if (b.landed) ctx.globalAlpha = settled ? 0.4 : 0.82;
+      this.ball(ctx, b, (this.state.flavors[b.i] || '').split(' ')[0], 0.46);
+      ctx.restore();
+      if (!settled && b.i === this.leadId) {
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r + 9, 0, Math.PI * 2);
+        ctx.strokeStyle = a; ctx.lineWidth = 4; ctx.stroke();
+      }
+    }
+    if (settled) {
+      const w = this.balls.filter(x => x.i === this.winner)[0];
+      if (w) {
+        this.ball(ctx, w, (this.state.flavors[w.i] || '').split(' ')[0], 0.46);
+        ctx.beginPath(); ctx.arc(w.x, w.y, w.r + 13, 0, Math.PI * 2);
+        ctx.strokeStyle = a; ctx.lineWidth = 6; ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    this.roundRect(ctx, 44, vTop, S - 88, vH, 28);
+    ctx.strokeStyle = this.mix(bg, K, 0.3); ctx.lineWidth = 3; ctx.stroke();
+
+    const railX = S - 26, rt = vTop + 24, rb = vBot - 24;
+    ctx.beginPath(); ctx.moveTo(railX, rt); ctx.lineTo(railX, rb);
+    ctx.strokeStyle = this.mix(bg, K, 0.2); ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.stroke();
+    const prog = Math.max(0, Math.min(1, (camY - 200) / (c.finishY - 200)));
+    ctx.beginPath(); ctx.arc(railX, rt + (rb - rt) * prog, 8, 0, Math.PI * 2);
+    ctx.fillStyle = a; ctx.fill();
+
+    const lead = this.balls.filter(x => x.i === this.leadId)[0];
+    const tag = settled ? 'PRIMEIRA A CHEGAR' : (lead ? 'NA FRENTE · ' + (this.state.flavors[lead.i] || '').toUpperCase() : 'LARGADA');
+    ctx.font = '800 21px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    try { ctx.letterSpacing = '3px'; } catch (e) {}
+    const tw = ctx.measureText(tag).width;
+    this.roundRect(ctx, 66, vTop + 22, tw + 40, 46, 23);
+    ctx.fillStyle = settled ? a : this.mix(bg, K, 0.86); ctx.fill();
+    ctx.fillStyle = settled ? (this.lum(a) > 0.6 ? '#201e1d' : '#f8f4f4') : this.state.bg;
+    ctx.fillText(tag, 86, vTop + 46);
+    try { ctx.letterSpacing = '0px'; } catch (e) {}
+    ctx.restore();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  }
+
+  ball(ctx, b, label, weight) {
+    const K = this.ink();
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.fillStyle = b.f; ctx.fill();
+    ctx.strokeStyle = K; ctx.lineWidth = b.r > 60 ? 5 : 2.5; ctx.stroke();
+    const big = b.r > 60, room = b.r * (big ? 1.76 : 1.5);
+    const words = String(label).trim().split(/\s+/).filter(Boolean);
+    const wrap = (fs) => {
+      ctx.font = '800 ' + fs + 'px ' + FONT;
+      const out = []; let cur = '';
+      for (const w of words) {
+        const t = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(t).width > room && cur) { out.push(cur); cur = w; } else cur = t;
+      }
+      if (cur) out.push(cur);
+      return out;
+    };
+    let s = Math.max(10, b.r * (weight || 0.4)), lines = [label];
+    if (big) {
+      let fit = null;
+      for (s = Math.round(b.r * 0.5); s > 14; s -= 1) {
+        const out = wrap(s);
+        if (out.length <= 3 && out.length * s * 1.06 <= b.r * 1.66 && out.every(l => ctx.measureText(l).width <= room)) { fit = out; break; }
+      }
+      if (!fit) { s = 16; fit = wrap(s); }
+      lines = fit;
+    } else {
+      let txt = label;
+      ctx.font = '800 ' + s + 'px ' + FONT;
+      while (s > 9 && ctx.measureText(txt).width > room) { s -= 1; ctx.font = '800 ' + s + 'px ' + FONT; }
+      while (ctx.measureText(txt).width > room && txt.length > 3) txt = txt.slice(0, -1);
+      lines = [txt];
+    }
+    ctx.font = '800 ' + s + 'px ' + FONT;
+    ctx.fillStyle = b.t; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const lh = s * 1.06;
+    lines.forEach((l, i) => ctx.fillText(l, b.x, b.y + (i - (lines.length - 1) / 2) * lh));
+  }
+
+  globe(ctx, S, top) {
+    const g = this.geom(top), ink = this.ink(), K = ink, bg = this.state.bg;
+    const exiting = this.exitT > 0;
+    ctx.save(); ctx.translate(S / 2, g.cy);
+
+    const halfW = Math.max(30, (this.baseR || 40) + 16);
+    ctx.fillStyle = this.mix(bg, ink, 0.06);
+    ctx.fillRect(-halfW, g.R - 14, halfW * 2, g.chute - g.R + 14);
+    ctx.strokeStyle = K; ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-halfW, g.R - 20); ctx.lineTo(-halfW, g.chute);
+    ctx.moveTo(halfW, g.R - 20); ctx.lineTo(halfW, g.chute);
+    ctx.stroke();
+
+    const shelfY = g.trayDy + g.trayR + 12;
+    ctx.fillStyle = K;
+    ctx.fillRect(-(g.trayR + 52), shelfY, (g.trayR + 52) * 2, 8);
+    if (!exiting) {
+      ctx.fillStyle = this.mix(bg, ink, 0.34);
+      ctx.font = '600 20px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      try { ctx.letterSpacing = '4px'; } catch (e) {}
+      ctx.fillText('AGUARDANDO', 0, g.trayDy);
+      try { ctx.letterSpacing = '0px'; } catch (e) {}
+    }
+
+    ctx.beginPath(); ctx.arc(0, 0, g.R, 0, Math.PI * 2);
+    ctx.fillStyle = this.mix(bg, ink, 0.07); ctx.fill();
+
+    ctx.save();
+    ctx.beginPath(); ctx.arc(0, 0, g.R - 4, 0, Math.PI * 2); ctx.clip();
+    for (const b of this.balls) {
+      if (b.i === this.winner && exiting) continue;
+      this.ball(ctx, b, (this.state.flavors[b.i] || '').split(' ')[0], 0.4);
+    }
+    ctx.restore();
+
+    ctx.beginPath(); ctx.arc(0, 0, g.R, 0, Math.PI * 2);
+    ctx.strokeStyle = K; ctx.lineWidth = 6; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, g.R * 0.62, -0.4, 0.9);
+    ctx.strokeStyle = this.mix(bg, ink, 0.14); ctx.lineWidth = 3; ctx.stroke();
+
+    const cx = g.R + 40;
+    ctx.beginPath(); ctx.arc(cx, 0, 22, 0, Math.PI * 2);
+    ctx.fillStyle = K; ctx.fill();
+    ctx.save(); ctx.translate(cx, 0); ctx.rotate(this.crank || 0);
+    ctx.strokeStyle = K; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(44, 0); ctx.stroke();
+    ctx.beginPath(); ctx.arc(52, 0, 11, 0, Math.PI * 2);
+    ctx.fillStyle = this.pop(); ctx.fill();
+    ctx.strokeStyle = K; ctx.lineWidth = 3; ctx.stroke();
+    ctx.restore();
+
+    if (exiting) {
+      const w = this.balls[this.winner];
+      if (w) this.ball(ctx, w, this.state.flavors[w.i] || '', 0.3);
+    }
+    ctx.restore();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  }
+
+  count(ctx, S, e) {
+    const n = Math.max(1, 3 - Math.floor(e / 633));
+    const k = (e % 633) / 633;
+    ctx.save();
+    ctx.fillStyle = 'rgba(24,22,21,.62)'; ctx.fillRect(0, 0, S, S);
+    ctx.translate(S / 2, S / 2);
+    ctx.scale(1.24 - k * 0.24, 1.24 - k * 0.24);
+    ctx.globalAlpha = 0.35 + (1 - k) * 0.65;
+    ctx.font = '800 340px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#f8f4f4';
+    ctx.fillText(String(n), 0, 0);
+    ctx.restore();
+  }
+
+  result(ctx, S, e) {
+    const on = this.ink(), a = this.pop();
+    const grow = Math.min(1, e / 420), ease = 1 - Math.pow(1 - grow, 3);
+    ctx.fillStyle = this.state.bg; ctx.fillRect(0, 0, S, S);
+    let y = 74;
+    if (this.logoImg && this.logoImg.naturalWidth) {
+      const r = Math.min(880 / this.logoImg.naturalWidth, 300 / this.logoImg.naturalHeight);
+      const w = this.logoImg.naturalWidth * r, h = this.logoImg.naturalHeight * r;
+      ctx.save(); ctx.globalAlpha = ease; ctx.drawImage(this.logoImg, (S - w) / 2, y, w, h); ctx.restore();
+      y += h + 28;
+    }
+    const kicker = ((this.state.title || 'Sabor sorteado').trim() || 'Sabor sorteado').toUpperCase();
+    ctx.save();
+    ctx.globalAlpha = ease;
+    const ks = this.fitFont(ctx, kicker, 820, 30, 17, 800);
+    ctx.font = '800 ' + ks + 'px ' + FONT; ctx.fillStyle = on;
+    try { ctx.letterSpacing = '8px'; } catch (err) {}
+    ctx.fillText(kicker, S / 2, y);
+    try { ctx.letterSpacing = '0px'; } catch (err) {}
+    ctx.restore();
+    ctx.fillStyle = this.mix(this.state.bg, on, 0.4);
+    ctx.globalAlpha = ease; ctx.fillRect(240, y + 52, S - 480, 3); ctx.globalAlpha = 1;
+
+    const name = (this.state.flavors[this.winner] || '').toUpperCase();
+    const words = name.split(' ');
+    const sb = (this.state.sub || '').trim();
+    const zoneTop = y + 96, zoneBot = S - 178 - (sb ? 66 : 0), avail = zoneBot - zoneTop;
+    let size = 200;
+    const lines = [];
+    const layout = (fs) => {
+      ctx.font = '800 ' + fs + 'px ' + FONT;
+      lines.length = 0;
+      let cur = '';
+      for (const w of words) {
+        const t = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(t).width > S - 150 && cur) { lines.push(cur); cur = w; } else cur = t;
+      }
+      if (cur) lines.push(cur);
+      return lines.every(l => ctx.measureText(l).width <= S - 150);
+    };
+    while (size > 44 && (!layout(size) || lines.length > 3 || lines.length * size * 1.04 > avail)) size -= 6;
+    const lh = size * 1.04;
+    ctx.save();
+    ctx.translate(S / 2, (zoneTop + zoneBot) / 2);
+    const pop = 0.86 + 0.14 * ease + Math.sin(Math.min(1, e / 900) * Math.PI) * 0.03;
+    ctx.scale(pop, pop);
+    ctx.textBaseline = 'middle'; ctx.fillStyle = a;
+    ctx.font = '800 ' + size + 'px ' + FONT;
+    lines.forEach((l, i) => ctx.fillText(l, 0, (i - (lines.length - 1) / 2) * lh));
+    ctx.restore();
+
+    if (sb) {
+      ctx.save();
+      ctx.globalAlpha = ease;
+      const ss = this.fitFont(ctx, sb, 880, 40, 20, 400);
+      ctx.font = '400 ' + ss + 'px ' + FONT;
+      ctx.fillStyle = this.mix(this.state.bg, on, 0.72); ctx.textBaseline = 'top';
+      ctx.fillText(sb, S / 2, zoneBot + 16);
+      ctx.restore();
+    }
+
+    const obs = (this.state.obs || '').trim();
+    ctx.globalAlpha = 0.9 * ease;
+    ctx.fillStyle = this.mix(this.state.bg, on, 0.4);
+    this.roundRect(ctx, 90, S - 132, S - 180, 3, 2); ctx.fill();
+    ctx.fillStyle = this.mix(this.state.bg, on, 0.66);
+    ctx.textBaseline = 'top';
+    let line = obs ? '* ' + obs : (this.state.title || 'SORTEIO').toUpperCase();
+    let fs = obs ? 21 : 22;
+    ctx.font = (obs ? '400 ' : '600 ') + fs + 'px ' + FONT;
+    try { ctx.letterSpacing = obs ? '0px' : '4px'; } catch (err) {}
+    while (fs > 13 && ctx.measureText(line).width > S - 200) { fs -= 1; ctx.font = (obs ? '400 ' : '600 ') + fs + 'px ' + FONT; }
+    ctx.fillText(line, S / 2, S - 104);
+    try { ctx.letterSpacing = '0px'; } catch (err) {}
+    ctx.globalAlpha = 1;
+  }
+
+  drawConfetti(ctx) {
+    for (const c of this.confetti) {
+      ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.a);
+      ctx.fillStyle = c.c; ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      ctx.restore();
+    }
+  }
+
+  /* ── render vals ── */
+  renderVals() {
+    const st = this.state, sel = { bg: '#ec3013', fg: '#f8f4f4' }, off = { bg: 'var(--pz-off)', fg: 'var(--pz-ink)' };
+    const w = st.mode === 'wheel' ? sel : off, gl = st.mode === 'globe' ? sel : off, pk = st.mode === 'plinko' ? sel : off;
+    const lt = st.th === 'light' ? sel : off, dk = st.th === 'dark' ? sel : off;
+    const enough = st.flavors.length >= 2;
+    const winName = this.winner >= 0 ? st.flavors[this.winner] : '';
+    return {
+      countLabel: st.flavors.length + (st.flavors.length === 1 ? ' sabor' : ' sabores'),
+      draft: st.draft, title: st.title, sub: st.sub, obs: st.obs, bg: st.bg, logo: st.logo,
+      hasLogo: !!st.logo, noLogo: !st.logo,
+      logoRef: this.logoRef,
+      open: st.open, videoReady: st.videoReady, videoPending: st.videoPending,
+      canDrop: st.done && !st.dropped && st.flavors.length > 1,
+      dropLabel: 'Tirar “' + winName + '” da lista',
+      wheelBg: w.bg, wheelFg: w.fg, globeBg: gl.bg, globeFg: gl.fg, plinkoBg: pk.bg, plinkoFg: pk.fg,
+      th: st.th, lightBg: lt.bg, lightFg: lt.fg, darkBg: dk.bg, darkFg: dk.fg,
+      goBg: enough ? '#ec3013' : 'var(--pz-dim-bg)', goFg: enough ? '#f8f4f4' : 'var(--pz-dim-fg)',
+      goLabel: enough ? 'Sortear agora' : 'Adicione pelo menos 2 sabores',
+      goHint: enough ? ((st.mode === 'wheel' ? 'Roleta' : st.mode === 'globe' ? 'Globo de bingo' : 'Queda com obstáculos') + ' · tela cheia · vídeo no final') : 'A lista está curta demais',
+      chips: st.flavors.map((f, i) => ({ name: f, onRemove: () => this.setFlavors(st.flavors.filter((_, j) => j !== i)) })),
+      swatches: SW.map(v => ({
+        value: v,
+        border: (v.toLowerCase() === String(st.bg).toLowerCase() ? '3px solid #ec3013' : '2px solid var(--pz-ink)'),
+        onPick: () => { this.setState({ bg: v }); this.save('pz.bg', v); }
+      })),
+      onDraft: e => this.setState({ draft: e.target.value }),
+      onDraftKey: e => { if (e.key === 'Enter') { e.preventDefault(); this.addFlavors(this.state.draft); } },
+      onAdd: () => this.addFlavors(this.state.draft),
+      onSuggest: () => this.addFlavors(CLASSICS.join(',')),
+      onClear: () => this.setFlavors([]),
+      onTitle: e => { this.setState({ title: e.target.value }); this.save('pz.title', e.target.value); },
+      onSub: e => { this.setState({ sub: e.target.value }); this.save('pz.sub', e.target.value); },
+      onObs: e => { this.setState({ obs: e.target.value }); this.save('pz.obs', e.target.value); },
+      onBg: e => { this.setState({ bg: e.target.value }); this.save('pz.bg', e.target.value); },
+      onLight: () => this.setTheme('light'),
+      onDark: () => this.setTheme('dark'),
+      onWheel: () => { this.setState({ mode: 'wheel' }); this.save('pz.mode', 'wheel'); },
+      onGlobe: () => { this.setState({ mode: 'globe' }); this.save('pz.mode', 'globe'); },
+      onPlinko: () => { this.setState({ mode: 'plinko' }); this.save('pz.mode', 'plinko'); },
+      onPickLogo: e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => { this.setState({ logo: rd.result }); this.save('pz.logo', rd.result); this.loadLogo(rd.result); };
+        rd.readAsDataURL(f);
+      },
+      onDragOver: e => e.preventDefault(),
+      onDropLogo: e => {
+        e.preventDefault();
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!f || f.type.indexOf('image') !== 0) return;
+        const rd = new FileReader();
+        rd.onload = () => { this.setState({ logo: rd.result }); this.save('pz.logo', rd.result); this.loadLogo(rd.result); };
+        rd.readAsDataURL(f);
+      },
+      onRemoveLogo: () => { this.setState({ logo: '' }); this.save('pz.logo', ''); this.logoImg = null; },
+      onOpen: this.openModal,
+      onClose: this.closeModal,
+      onAgain: () => this.reset(),
+      onDropWinner: this.dropWinner,
+      onVideo: () => { if (this.vurl) this.grab(this.vurl, this.slug() + '.webm'); },
+      onImage: () => {
+        const c = this.canvasRef.current; if (!c) return;
+        c.toBlob(b => {
+          if (!b) return;
+          const u = URL.createObjectURL(b);
+          this.grab(u, this.slug() + '.png');
+          setTimeout(() => URL.revokeObjectURL(u), 4000);
+        }, 'image/png');
+      },
+      canvasRef: this.canvasRef
+    };
+  }
+}
+
+</script>
+</body>
+</html>
